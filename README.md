@@ -34,3 +34,16 @@ En Android, para instalar como PWA se debe publicar en un hosting HTTPS o servir
 4. Sistema de perfiles, progreso, ajustes y copias de seguridad.
 5. Comunicación local entre dispositivos con protocolo probado (Bluetooth o Wi-Fi local).
 6. Descarga opcional de paquetes de mapas, audio y video.
+
+
+## Actualización beta 0.2 (corrección de acceso a juegos)
+- El botón principal de inicio abre directamente Penalty Strike.
+- Los botones de juegos usan delegación de eventos, más robusta en pantallas táctiles.
+- Se actualizó la versión de caché del Service Worker para evitar que el navegador conserve el JavaScript anterior.
+
+### Si ya publicaste la beta 0.1 en GitHub Pages
+1. Descomprime esta beta 0.2.
+2. Sustituye en tu repositorio los archivos `index.html`, `app.js`, `styles.css`, `manifest.webmanifest` y `sw.js`.
+3. Guarda los cambios con un commit y espera a que GitHub Pages publique la actualización.
+4. En Android, abre la web y recarga. Si sigue mostrando la versión antigua, borra los datos/caché del sitio en el navegador y vuelve a abrirla.
+5. Entra a Zona Gaming y toca “Jugar ahora”; también puedes probar el botón “JUGAR AHORA” de Inicio.
