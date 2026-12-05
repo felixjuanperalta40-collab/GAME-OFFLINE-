@@ -1,0 +1,10 @@
+{
+  "name": "NEXT PLAY 3D",
+  "short_name": "NEXT PLAY",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080a15",
+  "theme_color": "#090b18",
+  "description": "Gaming, hogar y entretenimiento offline",
+  "icons": []
+}
