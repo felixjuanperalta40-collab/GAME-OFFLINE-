@@ -1,49 +1,34 @@
-# NEXT PLAY 3D — Beta 0.1
+# NEXUS ENTERTAINMENT MAX 3D
 
-Primera base funcional de una PWA de entretenimiento y hogar, con estética futurista azul/morada.
+## Contenido
+- Tres escenas 3D WebGL basadas en Three.js: fútbol, conducción y combate de práctica.
+- Reproductor HLS/MP4 interno que admite URL HTTPS autorizadas introducidas por el administrador.
+- Cliente Web Bluetooth GATT y firmware demostrativo para ESP32.
+- PWA con caché de archivos propios.
 
-## Incluye
-- Panel principal adaptable a móvil, tablet y escritorio.
-- Tres minijuegos originales: Penalty Strike, Neon Survival y Cyber Racer.
-- Herramientas domésticas: tareas, compras, notas y recetas.
-- Reproductor de archivos locales de audio y video.
-- Asistente NOVA con respuestas locales básicas.
-- Chat de demostración local y detección experimental de Web Bluetooth.
-- Guardado local en el navegador y caché offline mediante Service Worker.
+## Publicación
+Sube el contenido de esta carpeta a la raíz de un repositorio GitHub y activa Settings → Pages → Deploy from branch → main/root. Abre la URL HTTPS desde Chrome en Android.
 
-## Ejecutar
-Los Service Workers requieren HTTPS o localhost. En PC, dentro de esta carpeta:
-```bash
-python -m http.server 8000
-```
-Abre `http://localhost:8000`.
+## Gráficos 3D
+La aplicación usa Three.js desde jsDelivr. La primera carga necesita internet para descargar la librería. Son escenas 3D procedurales optimizadas para móvil, no simuladores AAA. Para gráficos realistas avanzados se requieren modelos 3D profesionales, animaciones, físicas y pruebas en dispositivos.
 
-En Android, para instalar como PWA se debe publicar en un hosting HTTPS o servir desde un entorno local compatible. Abre el menú del navegador y elige “Instalar aplicación” o “Añadir a pantalla de inicio”.
+## Televisión
+No se precargan enlaces de listas IPTV no verificadas. Para cada canal, consigue del titular una URL HLS (.m3u8) o MP4 y autorización expresa para insertarla. En la sección TV, selecciona el canal, pega la URL HTTPS y pulsa “Guardar y probar”. El reproductor utiliza HLS.js cuando hace falta. Si el servidor bloquea CORS, exige cookies/token, DRM o prohíbe la inserción, no se podrá reproducir dentro de esta web. No existe una forma legítima de saltarse esas restricciones. Los sitios oficiales pueden ofrecer señal en vivo en su propio sitio/app, pero eso no significa que autoricen extracción de la URL o reemisión.
 
-## Limitaciones honestas de esta beta
-- Los juegos son prototipos 2D con perspectiva/efectos visuales; no son juegos 3D completos como Free Fire o EA Sports FC.
-- La IA es local basada en reglas, no un LLM.
-- El chat Bluetooth real necesita definir un protocolo GATT compartido y probarlo en dispositivos compatibles. El navegador puede no ofrecer Web Bluetooth.
-- Los archivos multimedia se reproducen localmente, no vienen precargados por derechos de autor y tamaño.
-- La primera carga debe realizarse online o desde el servidor local para que el navegador almacene los archivos y active el modo offline.
+## Dispositivo BLE
+### Hardware requerido
+- ESP32 DevKit / ESP32-WROOM-32
+- Cable USB de datos
+- Arduino IDE
+### Firmware
+Abre `esp32/ble_chat.ino`, instala la librería **NimBLE-Arduino**, selecciona tu placa ESP32, compila y carga.
+### Protocolo GATT
+- Servicio: `7b6d0001-6e9a-4f2a-9a3c-2d8f00000001`
+- Característica WRITE: `7b6d0002-6e9a-4f2a-9a3c-2d8f00000001`
+- Característica NOTIFY: `7b6d0003-6e9a-4f2a-9a3c-2d8f00000001`
+La demo devuelve una confirmación al teléfono que escribe. No conecta dos teléfonos entre sí ni ofrece cifrado/autenticación de usuario. Para chat privado multiusuario se necesita diseñar un relay, emparejamiento y cifrado adicional.
 
-## Próximas fases recomendadas
-1. Motor 3D real con Three.js/Babylon.js y assets optimizados, empaquetados localmente.
-2. Juego de fútbol con equipos, partidos y portero IA.
-3. Shooter/supervivencia 3D con mapa, bots, inventario y misiones.
-4. Sistema de perfiles, progreso, ajustes y copias de seguridad.
-5. Comunicación local entre dispositivos con protocolo probado (Bluetooth o Wi-Fi local).
-6. Descarga opcional de paquetes de mapas, audio y video.
-
-
-## Actualización beta 0.2 (corrección de acceso a juegos)
-- El botón principal de inicio abre directamente Penalty Strike.
-- Los botones de juegos usan delegación de eventos, más robusta en pantallas táctiles.
-- Se actualizó la versión de caché del Service Worker para evitar que el navegador conserve el JavaScript anterior.
-
-### Si ya publicaste la beta 0.1 en GitHub Pages
-1. Descomprime esta beta 0.2.
-2. Sustituye en tu repositorio los archivos `index.html`, `app.js`, `styles.css`, `manifest.webmanifest` y `sw.js`.
-3. Guarda los cambios con un commit y espera a que GitHub Pages publique la actualización.
-4. En Android, abre la web y recarga. Si sigue mostrando la versión antigua, borra los datos/caché del sitio en el navegador y vuelve a abrirla.
-5. Entra a Zona Gaming y toca “Jugar ahora”; también puedes probar el botón “JUGAR AHORA” de Inicio.
+## Limitaciones
+- Web Bluetooth funciona principalmente en Chrome/Chromium Android con HTTPS; no está disponible en todos los navegadores.
+- El modo offline guarda la interfaz, pero Three.js CDN, señales en vivo y Bluetooth necesitan conectividad/recursos externos.
+- No se puede garantizar “cero errores” en todos los teléfonos y redes; prueba en el dispositivo final y revisa la consola del navegador.

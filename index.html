@@ -1,104 +1,13 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b18">
-<meta name="description" content="NEXT PLAY 3D: gaming, hogar y entretenimiento offline.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css">
-<title>NEXT PLAY 3D</title>
-</head>
-<body>
-<div class="ambient a1"></div><div class="ambient a2"></div>
-<header class="topbar">
-  <button class="brand" data-view="home"><span class="brand-mark">N</span><span>NEXT PLAY <b>3D</b><small>PLAY • CREATE • LIVE</small></span></button>
-  <div class="top-actions"><span class="offline"><i></i> MODO OFFLINE</span><button class="icon-btn" id="installBtn" hidden>＋ Instalar</button><button class="avatar" title="Perfil">NP</button></div>
-</header>
-<div class="app-shell">
-<aside class="sidebar">
-  <div class="nav-label">MENÚ PRINCIPAL</div>
-  <button class="nav active" data-view="home">⌂ <span>Inicio</span></button>
-  <button class="nav" data-view="games">◈ <span>Zona Gaming</span></button>
-  <button class="nav" data-view="homehub">⌂ <span>Mi hogar</span></button>
-  <button class="nav" data-view="media">▷ <span>Multimedia</span></button>
-  <button class="nav" data-view="assistant">✧ <span>IA interna</span></button>
-  <div class="nav-label separated">CONECTIVIDAD</div>
-  <button class="nav" data-view="chat">◎ <span>Chat local</span></button>
-  <button class="nav" data-view="settings">⚙ <span>Ajustes</span></button>
-  <div class="side-card"><div class="pulse"></div><b>Tu espacio digital</b><p>Juega y organiza tu día desde un solo lugar.</p></div>
-  <small class="version">NEXT PLAY 3D · BETA 0.1</small>
-</aside>
-<main id="main">
-<section class="view active" id="view-home">
-  <div class="hero">
-    <div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> TU UNIVERSO DIGITAL</div>
-      <h1>EL JUEGO<br> <em>NO TERMINA.</em></h1>
-      <p>Tu centro de entretenimiento, creatividad y vida diaria. Todo en un solo lugar.</p>
-      <div class="hero-buttons"><button class="primary" data-game="soccer">JUGAR AHORA ⚽</button><button class="secondary" data-view="games">Ver todos los juegos</button></div>
-    </div>
-    <div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="core">N<span>3D</span></div><div class="float-tag tag1">⚡ GAME ON</div><div class="float-tag tag2">✦ OFFLINE READY</div></div>
-  </div>
-  <div class="section-head"><div><div class="eyebrow">DESCUBRE</div><h2>Tu plataforma</h2></div><span class="muted">Todo empieza aquí</span></div>
-  <div class="feature-grid">
-    <article class="feature-card game-card" data-view="games"><div class="card-icon">◈</div><span class="card-kicker">ACCIÓN Y AVENTURA</span><h3>Zona Gaming</h3><p>Fútbol, supervivencia y velocidad.</p><b class="card-link">Entrar al universo <span>↗</span></b></article>
-    <article class="feature-card home-card" data-view="homehub"><div class="card-icon">⌂</div><span class="card-kicker">ORDENA TU MUNDO</span><h3>Mi hogar</h3><p>Listas, tareas, notas y recetas.</p><b class="card-link">Organizar mi hogar <span>↗</span></b></article>
-    <article class="feature-card media-card" data-view="media"><div class="card-icon">▷</div><span class="card-kicker">TU CONTENIDO</span><h3>Multimedia</h3><p>Reproduce tus archivos guardados.</p><b class="card-link">Abrir biblioteca <span>↗</span></b></article>
-  </div>
-  <div class="section-head"><div><div class="eyebrow">ACCESO RÁPIDO</div><h2>Continúa explorando</h2></div></div>
-  <div class="quick-grid"><button data-view="assistant"><span>✧</span><b>Asistente IA</b><small>Ayuda sin internet</small></button><button data-view="chat"><span>◎</span><b>Chat local</b><small>Dispositivos cercanos</small></button><button data-view="settings"><span>⚙</span><b>Configuración</b><small>Personaliza tu espacio</small></button></div>
-</section>
-
-<section class="view" id="view-games">
-  <div class="page-title"><div class="eyebrow">ARCADE NO: EXPERIENCIAS INTERACTIVAS</div><h1>Zona <em>Gaming</em></h1><p>Juegos ligeros incluidos en esta primera versión. Se ejecutan localmente.</p></div>
-  <div class="game-grid">
-    <article class="game-tile soccer"><div class="game-visual">⚽</div><div class="game-info"><span class="pill">DEPORTES</span><h3>Penalty Strike</h3><p>Apunta, dispara y vence al portero.</p><button class="primary small" data-game="soccer">Jugar ahora ↗</button></div></article>
-    <article class="game-tile survival"><div class="game-visual">⬡</div><div class="game-info"><span class="pill">SUPERVIVENCIA</span><h3>Neon Survival</h3><p>Esquiva drones y sobrevive todo lo posible.</p><button class="primary small" data-game="survival">Jugar ahora ↗</button></div></article>
-    <article class="game-tile racer"><div class="game-visual">🏎</div><div class="game-info"><span class="pill">VELOCIDAD</span><h3>Cyber Racer</h3><p>Esquiva obstáculos y consigue puntos.</p><button class="primary small" data-game="racer">Jugar ahora ↗</button></div></article>
-  </div>
-  <div class="notice">Esta beta incluye minijuegos originales con perspectiva y efectos visuales. Un juego 3D completo tipo mundo abierto o battle royale requiere producción adicional de modelos, mapas, controles y optimización.</div>
-</section>
-
-<section class="view" id="view-play">
-  <div class="play-top"><button class="secondary small" data-view="games">← Volver a juegos</button><div><span class="eyebrow">NEXT PLAY ARCADE LAB</span><h2 id="gameTitle">Juego</h2></div><span class="score" id="score">PUNTOS 0</span></div>
-  <div class="canvas-wrap"><canvas id="gameCanvas" width="960" height="540" aria-label="Área de juego"></canvas><div class="canvas-overlay" id="gameOverlay"><h2 id="overlayTitle">¿Listo para jugar?</h2><p id="overlayText">Pulsa comenzar para iniciar.</p><button class="primary" id="startGame">Comenzar partida</button></div></div>
-  <div class="game-controls" id="gameControls"><button data-control="left">◀</button><button data-control="shoot">DISPARAR / SALTAR</button><button data-control="right">▶</button></div>
-  <p class="muted tiny">Controles: toca los botones o usa las flechas del teclado y la barra espaciadora.</p>
-</section>
-
-<section class="view" id="view-homehub">
-  <div class="page-title"><div class="eyebrow">SMART LIFE • ORGANIZACIÓN PERSONAL</div><h1>Mi <em>hogar</em></h1><p>Pequeñas herramientas para hacer más fácil tu día.</p></div>
-  <div class="home-tools">
-    <article class="tool-panel"><div class="tool-heading"><span>☑</span><div><h3>Lista de tareas</h3><small>Organiza pendientes</small></div></div><form id="taskForm" class="inline-form"><input id="taskInput" placeholder="Ej. Limpiar la cocina..." maxlength="90"><button class="primary small">Añadir</button></form><ul id="taskList" class="item-list"></ul></article>
-    <article class="tool-panel"><div class="tool-heading"><span>🛒</span><div><h3>Lista de compras</h3><small>Guarda lo que necesitas</small></div></div><form id="shopForm" class="inline-form"><input id="shopInput" placeholder="Ej. Arroz, leche..." maxlength="90"><button class="primary small">Añadir</button></form><ul id="shopList" class="item-list"></ul></article>
-    <article class="tool-panel"><div class="tool-heading"><span>✎</span><div><h3>Notas rápidas</h3><small>Ideas y recordatorios</small></div></div><textarea id="notes" placeholder="Escribe tus ideas aquí..."></textarea><small class="save-status" id="noteStatus">Se guarda en este dispositivo.</small></article>
-    <article class="tool-panel"><div class="tool-heading"><span>♨</span><div><h3>Ideas para cocinar</h3><small>Inspiración sencilla</small></div></div><div class="recipe"><b>Arroz con vegetales</b><p>Saltea vegetales, añade arroz cocido, mezcla y sazona al gusto.</p></div><div class="recipe"><b>Desayuno energético</b><p>Avena, fruta y yogur. Combina y sirve frío o caliente.</p></div><div class="recipe"><b>Ensalada rápida</b><p>Tomate, pepino, hojas verdes y una vinagreta sencilla.</p></div></article>
-  </div>
-</section>
-
-<section class="view" id="view-media">
-  <div class="page-title"><div class="eyebrow">TU CONTENIDO, TU BIBLIOTECA</div><h1>Centro <em>multimedia</em></h1><p>Abre videos y audio guardados en tu dispositivo. No se suben a ningún servidor.</p></div>
-  <div class="tool-panel media-panel"><div class="tool-heading"><span>▷</span><div><h3>Biblioteca local</h3><small>Selecciona archivos de tu dispositivo</small></div></div><label class="file-drop">＋ Seleccionar videos o música<input type="file" id="mediaFiles" accept="video/*,audio/*" multiple></label><div id="mediaList" class="media-list"></div><div id="playerBox"></div></div>
-  <div class="notice">Los archivos multimedia se reproducen desde tu dispositivo. Para conservar espacio, esta versión no copia automáticamente videos grandes dentro de la aplicación.</div>
-</section>
-
-<section class="view" id="view-assistant">
-  <div class="page-title"><div class="eyebrow">ASISTENTE LOCAL</div><h1>IA <em>interna</em></h1><p>Un ayudante básico que funciona sin conexión para organizar y descubrir funciones.</p></div>
-  <div class="assistant-panel"><div class="bot-head"><div class="bot-avatar">✧</div><div><b>NOVA</b><small>Asistente local · sin conexión</small></div><span class="online-dot">● LISTA</span></div><div id="chatMessages" class="messages"><div class="bubble bot">¡Hola! Soy NOVA. Puedo darte ideas para organizar tu hogar, explicarte los juegos o ayudarte a usar NEXT PLAY 3D. ¿Qué hacemos hoy?</div></div><form id="assistantForm" class="chat-form"><input id="assistantInput" placeholder="Escribe un mensaje..." autocomplete="off"><button class="primary">Enviar</button></form></div>
-  <p class="muted tiny">NOVA usa respuestas locales predefinidas; no es un modelo generativo avanzado. Una IA avanzada totalmente offline necesitaría descargar e integrar un modelo local compatible con el dispositivo.</p>
-</section>
-
-<section class="view" id="view-chat">
-  <div class="page-title"><div class="eyebrow">CONEXIÓN CERCANA</div><h1>Chat <em>local</em></h1><p>Prepara una conexión entre dispositivos cercanos.</p></div>
-  <div class="tool-panel"><div class="tool-heading"><span>◎</span><div><h3>Bluetooth experimental</h3><small>Compatibilidad limitada según navegador y dispositivo</small></div></div><p class="muted">Web Bluetooth no está disponible en todos los navegadores. Además, para enviar mensajes entre teléfonos hace falta que ambos dispositivos implementen el mismo protocolo y servicio Bluetooth.</p><button class="primary" id="bluetoothBtn">Buscar dispositivo Bluetooth</button><p id="bluetoothStatus" class="save-status">Aún no hay conexión.</p><div class="divider"></div><h3>Chat de prueba en este dispositivo</h3><div id="localMessages" class="messages compact"><div class="bubble bot">Este chat es una demostración local. Todavía no transmite mensajes a otro dispositivo.</div></div><form id="localChatForm" class="chat-form"><input id="localChatInput" placeholder="Escribe un mensaje..." maxlength="200"><button class="primary">Enviar</button></form></div>
-</section>
-
-<section class="view" id="view-settings">
-  <div class="page-title"><div class="eyebrow">PREFERENCIAS</div><h1>Centro de <em>ajustes</em></h1><p>Información de tu instalación y almacenamiento.</p></div>
-  <div class="settings-grid"><div class="tool-panel"><h3>Aplicación</h3><p>NEXT PLAY 3D · Beta 0.1</p><p>Diseño adaptable para móvil, tablet y PC.</p><p><span class="online-dot">●</span> Núcleo local disponible</p></div><div class="tool-panel"><h3>Datos locales</h3><p>Las tareas, compras y notas se guardan en el almacenamiento de este navegador.</p><button class="secondary small" id="clearData">Borrar datos locales</button></div><div class="tool-panel"><h3>Instalación offline</h3><p>Sirve la carpeta desde localhost o HTTPS e instala la PWA desde el navegador compatible.</p><p class="muted tiny">El primer acceso debe cargar los archivos para que el Service Worker pueda guardarlos.</p></div></div>
-</section>
-</main>
-</div>
-<footer>© NEXT PLAY 3D <span>CREADO PARA EXPLORAR SIN LÍMITES</span></footer>
-<script src="app.js"></script>
-</body></html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07101d"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>NEXUS ENTERTAINMENT MAX 3D</title></head>
+<body><header><div class="brand"><b>NEXUS</b><span>ENTERTAINMENT MAX · 3D</span></div><span class="pill">BETA WEB</span></header>
+<nav><button data-tab="home" class="on">Inicio</button><button data-tab="football">Fútbol 3D</button><button data-tab="drive">Conducción 3D</button><button data-tab="fight">Combate 3D</button><button data-tab="tv">TV Ecuador</button><button data-tab="ble">Chat BLE</button></nav>
+<main>
+<section id="home" class="tab show"><div class="hero"><small>PLATAFORMA DE ENTRETENIMIENTO</small><h1>Entra al juego.<br><em>Vive la experiencia.</em></h1><p>Simulaciones 3D web, directorio de televisión y conexión Bluetooth experimental.</p><button class="go" data-open="football">Comenzar</button></div><div class="cards"><article><b>⚽ Fútbol 3D</b><p>Campo tridimensional, jugadores y control táctico.</p></article><article><b>🏎️ Conducción 3D</b><p>Vehículo, carretera, cámara y controles táctiles.</p></article><article><b>🥊 Combate 3D</b><p>Personajes 3D y práctica de movimientos.</p></article></div><p class="hint">La calidad gráfica depende del teléfono y del navegador. Esta versión es una base 3D WebGL, no un juego AAA.</p></section>
+<section id="football" class="tab"><h1>Fútbol 3D</h1><p>Arrastra el jugador azul seleccionado por el campo. Selecciona otro tocándolo.</p><div class="stage"><canvas id="football3d"></canvas></div><div class="controls"><button id="pass">Pasar balón</button><button id="resetFootball">Reiniciar</button><span id="footballMsg">Cargando escena…</span></div></section>
+<section id="drive" class="tab"><h1>Conducción 3D</h1><p>Conduce por la carretera. Usa botones o flechas del teclado.</p><div class="stage"><canvas id="drive3d"></canvas></div><div class="controls"><button id="left">◀ Izquierda</button><button id="accelerate">Acelerar</button><button id="right">Derecha ▶</button><button id="brake">Frenar</button><span id="driveMsg">Velocidad: 0 km/h</span></div></section>
+<section id="fight" class="tab"><h1>Combate 3D</h1><p>Entrenamiento visual por turnos. Pulsa una acción para practicar.</p><div class="stage"><canvas id="fight3d"></canvas></div><div class="controls"><button id="jab">Golpe</button><button id="kick">Patada</button><button id="guard">Bloquear</button><button id="resetFight">Reiniciar</button><span id="fightMsg">Listo para entrenar.</span></div></section>
+<section id="tv" class="tab"><h1>Televisión de Ecuador</h1><p>Reproductor interno para señales HLS/MP4 autorizadas. No hay enlaces de terceros precargados.</p><div class="tvbox"><video id="player" controls playsinline></video><div id="tvEmpty">Selecciona un canal y configura una URL oficial autorizada para reproducción dentro de esta app.</div></div><div id="channels"></div><div class="config"><h3>Configurar señal autorizada</h3><label>Canal<select id="channel"><option>Ecuavisa</option><option>Teleamazonas</option><option>TC Televisión</option><option>RTS</option><option>Gamavisión</option><option>Ecuador TV</option><option>TVC</option><option>Oromar</option><option>RTU</option></select></label><label>URL HLS (.m3u8) o MP4<input id="streamUrl" type="url" placeholder="https://servidor-oficial/stream.m3u8"></label><button id="saveStream">Guardar y probar en reproductor</button><p class="hint">Usa solo direcciones entregadas o autorizadas por la emisora. El servidor debe permitir CORS y reproducción web; algunas señales requieren autenticación o bloquean la inserción.</p></div></section>
+<section id="ble" class="tab"><h1>Chat con dispositivo BLE</h1><p>Conecta el teléfono a un periférico ESP32 que ejecute el firmware incluido en el ZIP.</p><div class="config"><button id="bleConnect">Buscar ESP32 BLE</button><span id="bleState">Desconectado</span><div id="chatLog"></div><form id="chatForm"><input id="chatText" maxlength="180" placeholder="Escribe un mensaje"><button>Enviar</button></form></div><p class="hint">Este módulo necesita un ESP32 físico programado con el firmware incluido, Chrome compatible y HTTPS. El firmware de demostración admite un teléfono conectado; para chat entre varios teléfonos se necesita un servidor/relay adicional.</p></section>
+</main><footer>NEXUS ENTERTAINMENT MAX · Prototipo 3D WebGL</footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script><script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script><script type="module" src="app.js"></script></body></html>
